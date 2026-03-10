@@ -23,7 +23,7 @@ color:#222;
 header{
 background:#0074D9;
 color:white;
-padding:25px;
+padding:25px 15px;
 text-align:center;
 }
 
@@ -34,11 +34,16 @@ margin:auto;
 margin-bottom:10px;
 }
 
+#linksNegocio{
+margin-top:5px;
+}
+
 #linksNegocio a{
 color:white;
-margin:0 10px;
+margin:0 8px;
 font-weight:bold;
 text-decoration:none;
+font-size:15px;
 }
 
 /* CATEGORIAS */
@@ -86,19 +91,22 @@ object-fit:cover;
 
 .producto-contenido{
 padding:12px;
+display:flex;
+flex-direction:column;
+align-items:center;
 text-align:center;
+gap:6px;
 }
 
 .producto h3{
 font-size:16px;
-margin:8px 0 6px 0;
+margin:0;
 }
 
 .precio{
 font-size:18px;
 font-weight:bold;
 color:#0074D9;
-margin-bottom:8px;
 }
 
 /* BOTON WHATSAPP */
@@ -141,6 +149,53 @@ color:#111;
 background:#e53935;
 }
 
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width:600px){
+
+header{
+padding:15px;
+}
+
+header img{
+max-height:50px;
+}
+
+#linksNegocio a{
+display:inline-block;
+margin:5px;
+font-size:14px;
+}
+
+/* 2 productos por fila */
+
+.grid{
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+padding:12px;
+}
+
+.producto img{
+height:140px;
+}
+
+.producto h3{
+font-size:14px;
+}
+
+.precio{
+font-size:16px;
+}
+
+.btn{
+font-size:13px;
+padding:6px 10px;
+}
+
+}
+
 </style>
 
 </head>
@@ -148,11 +203,13 @@ background:#e53935;
 <body>
 
 <header>
-<img id="logoNegocio" style="max-height:80px;margin-bottom:10px">
+
+<img id="logoNegocio">
 
 <h1 id="nombreNegocio">Catálogo</h1>
 
 <div id="linksNegocio"></div>
+
 </header>
 
 <div id="catalogo"></div>
@@ -162,7 +219,7 @@ background:#e53935;
 <script>
 
 if("serviceWorker" in navigator){
-  navigator.serviceWorker.register("service-worker.js");
+navigator.serviceWorker.register("service-worker.js");
 }
 
 </script>
