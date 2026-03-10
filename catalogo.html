@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link rel="manifest" href="manifest.json">
+
+<title>Catálogo</title>
+
+<style>
+
+body{
+font-family:Arial, Helvetica, sans-serif;
+margin:0;
+background:#f4f6f9;
+color:#222;
+}
+
+/* HEADER */
+
+header{
+background:#0074D9;
+color:white;
+padding:25px;
+text-align:center;
+}
+
+header img{
+max-height:70px;
+display:block;
+margin:auto;
+margin-bottom:10px;
+}
+
+#linksNegocio a{
+color:white;
+margin:0 10px;
+font-weight:bold;
+text-decoration:none;
+}
+
+/* CATEGORIAS */
+
+.categoria{
+font-size:22px;
+font-weight:bold;
+padding:20px 20px 5px 20px;
+color:#333;
+}
+
+/* GRID PRODUCTOS */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+gap:20px;
+padding:20px;
+}
+
+/* TARJETA PRODUCTO */
+
+.producto{
+background:white;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 4px 14px rgba(0,0,0,0.08);
+transition:transform .2s;
+position:relative;
+}
+
+.producto:hover{
+transform:translateY(-4px);
+}
+
+/* IMAGEN */
+
+.producto img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+
+/* CONTENIDO */
+
+.producto-contenido{
+padding:12px;
+text-align:center;
+}
+
+.producto h3{
+font-size:16px;
+margin:8px 0 6px 0;
+}
+
+.precio{
+font-size:18px;
+font-weight:bold;
+color:#0074D9;
+margin-bottom:8px;
+}
+
+/* BOTON WHATSAPP */
+
+.btn{
+display:inline-block;
+background:#25D366;
+color:white;
+padding:8px 14px;
+border-radius:6px;
+font-size:14px;
+text-decoration:none;
+font-weight:bold;
+transition:.2s;
+}
+
+.btn:hover{
+background:#1ebe5d;
+}
+
+/* BADGES */
+
+.badge{
+position:absolute;
+top:10px;
+left:10px;
+padding:4px 8px;
+font-size:12px;
+font-weight:bold;
+border-radius:6px;
+color:white;
+}
+
+.badge.destacado{
+background:#FFD700;
+color:#111;
+}
+
+.badge.oferta{
+background:#e53935;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<img id="logoNegocio" style="max-height:80px;margin-bottom:10px">
+
+<h1 id="nombreNegocio">Catálogo</h1>
+
+<div id="linksNegocio"></div>
+</header>
+
+<div id="catalogo"></div>
+
+<script src="catalogo.js"></script>
+
+<script>
+
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("service-worker.js");
+}
+
+</script>
+
+</body>
+</html>
