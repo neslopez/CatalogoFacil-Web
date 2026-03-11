@@ -389,3 +389,40 @@ flex-wrap:wrap;
 }
 
 }
+
+@media (max-width:768px){
+
+/* Botón guardar centrado */
+
+.boton-guardar{
+justify-content:center;
+}
+
+.boton-guardar button{
+width:100%;
+max-width:220px;
+}
+
+/* Preview logo centrado */
+
+.logo-preview{
+display:block;
+margin:auto;
+margin-top:10px;
+}
+
+/* Controles más separados */
+
+.controls{
+flex-direction:column;
+align-items:stretch;
+gap:12px;
+}
+
+.left-controls,
+.right-controls{
+flex-wrap:wrap;
+gap:8px;
+}
+
+}
